@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim Hortons Menu Canada: Budget Calculator</title>
+<meta name="description" content="Tim Hortons menu Canada budget calculator. Pick items, set quantities, add tax, and see the total in CAD and the calories before you order.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;color:#222;max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.9rem;line-height:1.25}h2{font-size:1.35rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;border:1px solid #000}th,td{border:1px solid #000;padding:8px;text-align:left}
+input[type=number]{width:70px;padding:6px}select,input{padding:6px}
+.result{background:#f5f5f5;border-left:4px solid #c8102f;padding:12px 16px;font-size:1.1rem}
+.note{background:#fff8e1;border:1px solid #ccc;padding:12px 16px}
+button{padding:10px 18px;font-size:1rem;cursor:pointer}
+footer{margin-top:2rem;font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>Tim Hortons Menu Canada: Interactive Budget Calculator</h1>
+<p>Set a budget before you order, then check whether your Tim Hortons menu Canada picks fit it. Pick items from the list, set the quantity for each, add your tax rate, and the calculator shows the subtotal, tax, total in CAD, and total calories. Prices are the October 2026 figures from the main menu site, before tax.</p>
+
+<h2>Build Your Order</h2>
+<p>Quantities start at zero. Change any quantity to add that item. The total updates when you press Calculate, or when you change a quantity.</p>
+<table>
+<tr><th>Item</th><th>Price (CAD)</th><th>Calories</th><th>Qty</th></tr>
+<tr><td>Brewed Coffee</td><td>$2.29</td><td>4</td><td><input type="number" min="0" max="20" value="0" data-price="2.29" data-cal="4" class="qty" aria-label="Brewed Coffee quantity"></td></tr>
+<tr><td>Original Iced Capp</td><td>$4.59</td><td>330</td><td><input type="number" min="0" max="20" value="0" data-price="4.59" data-cal="330" class="qty" aria-label="Original Iced Capp quantity"></td></tr>
+<tr><td>French Vanilla</td><td>$3.89</td><td>330</td><td><input type="number" min="0" max="20" value="0" data-price="3.89" data-cal="330" class="qty" aria-label="French Vanilla quantity"></td></tr>
+<tr><td>Latte</td><td>$4.49</td><td>140</td><td><input type="number" min="0" max="20" value="0" data-price="4.49" data-cal="140" class="qty" aria-label="Latte quantity"></td></tr>
+<tr><td>Chai Latte</td><td>$4.49</td><td>230</td><td><input type="number" min="0" max="20" value="0" data-price="4.49" data-cal="230" class="qty" aria-label="Chai Latte quantity"></td></tr>
+<tr><td>Original Iced Coffee</td><td>$3.39</td><td>150</td><td><input type="number" min="0" max="20" value="0" data-price="3.39" data-cal="150" class="qty" aria-label="Original Iced Coffee quantity"></td></tr>
+<tr><td>Sausage Breakfast Sandwich</td><td>$5.29</td><td>530</td><td><input type="number" min="0" max="20" value="0" data-price="5.29" data-cal="530" class="qty" aria-label="Sausage Breakfast Sandwich quantity"></td></tr>
+<tr><td>Hashbrown</td><td>$2.69</td><td>120</td><td><input type="number" min="0" max="20" value="0" data-price="2.69" data-cal="120" class="qty" aria-label="Hashbrown quantity"></td></tr>
+<tr><td>Boston Cream Donut</td><td>$1.99</td><td>330</td><td><input type="number" min="0" max="20" value="0" data-price="1.99" data-cal="330" class="qty" aria-label="Boston Cream Donut quantity"></td></tr>
+<tr><td>Classic Assortment, 10 Timbits</td><td>$3.49</td><td>690</td><td><input type="number" min="0" max="20" value="0" data-price="3.49" data-cal="690" class="qty" aria-label="10 Timbits quantity"></td></tr>
+</table>
+
+<h2>Tax and Budget</h2>
+<p><label>Tax rate (%): <input type="number" id="tax" min="0" max="20" step="0.1" value="0"></label></p>
+<p>Tax varies by province and by item, so the calculator starts at 0%. Enter the rate shown on a past receipt from your local restaurant if you want a total with tax. Leave it at 0% for a subtotal only.</p>
+<p><label>Your budget (CAD): <input type="number" id="budget" min="0" step="0.5" value="15"></label></p>
+<p><button type="button" onclick="calc()">Calculate total</button> <button type="button" onclick="resetAll()">Reset</button></p>
+<div class="result" id="out">Subtotal: $0.00. Tax: $0.00. Total: $0.00. Calories: 0.</div>
+
+<h2>How the Total Is Worked Out</h2>
+<p>Each item price is multiplied by its quantity, and the results are added to give the subtotal. Tax is the subtotal multiplied by the tax rate you enter. The total is the subtotal plus tax. Calories are added in the same way, with no tax applied to them.</p>
+<p>Example: one sausage breakfast sandwich at $5.29, one brewed coffee at $2.29, and one hashbrown at $2.69 give a subtotal of $10.27 and 654 calories. At a 5% tax rate, tax is $0.51 and the total is $10.78.</p>
+
+<h2>Budget Tips That Use Real Numbers</h2>
+<p>Brewed coffee at $2.29 is the cheapest drink in this calculator, and a hashbrown at $2.69 is the cheapest hot food item here. A box of 10 Timbits at $3.49 costs less than two single donuts, and it suits sharing. A sweet drink at 330 calories can double the calories of a meal, so swap it for brewed coffee if you want to keep the total light.</p>
+<p>If your total is over budget, cut one sweet drink first. That one change often saves $3 to $5 and 150 to 330 calories, which is more than cutting a hashbrown or a donut.</p>
+
+<h2>What This Calculator Does Not Cover</h2>
+<p>This calculator covers the 10 popular items listed above, with October 2026 prices from the main menu site. It does not cover lunch and dinner wraps, bowls, pizza, seasonal items, or merchandise. Prices for those items are unconfirmed here, so check the item page before you add them to a budget.</p>
+<p>Seasonal items, including the December 2026 ELF holiday items, are not in this calculator. Their prices are unconfirmed on the main menu site, so do not add them here until that site lists them.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Does the total include tax?</h3>
+<p>Only if you enter a tax rate. The calculator starts at 0% because tax varies by province and by item. Enter the rate from a past receipt for a total with tax.</p>
+<h3>Are the prices in this calculator current?</h3>
+<p>They are October 2026 figures from the main menu site. Prices vary by location and can change, so check the menu board at your local restaurant before you order.</p>
+<h3>Can I use this calculator for a group order?</h3>
+<p>Yes. Set the quantity for each item to the number of people who want it. A box of 10 Timbits counts as one box, so set its quantity to the number of boxes, not the number of pieces.</p>
+
+<h2>Next Step</h2>
+<p>Enter your order above, set your budget, and press Calculate. If the total is over budget, cut one sweet drink and calculate again. For the full item lists behind these prices, see the <a href="https://timhortonsmenue.cafe/">Tim Hortons menu guide</a> on the main menu site.</p>
+<p class="note">Prices vary by location. Last verified October 2026 on timhortonsmenue.cafe; re-check before ordering. This is an independent, unofficial guide. Not affiliated with or endorsed by Tim Hortons.</p>
+</main>
+<footer>
+<p>Tim Hortons Menu Canada: Budget Calculator. Draft for Vercel. Prices in CAD.</p>
+</footer>
+<script>
+function calc(){
+  var sub=0, cal=0;
+  document.querySelectorAll('.qty').forEach(function(el){
+    var q=parseInt(el.value||'0',10); if(q<0) q=0;
+    sub+=q*parseFloat(el.dataset.price); cal+=q*parseInt(el.dataset.cal,10);
+  });
+  var rate=parseFloat(document.getElementById('tax').value||'0');
+  if(rate<0) rate=0;
+  var tax=sub*rate/100, total=sub+tax;
+  var budget=parseFloat(document.getElementById('budget').value||'0');
+  var verdict = total<=budget ? 'Within your budget.' : 'Over your budget by $'+(total-budget).toFixed(2)+'.';
+  document.getElementById('out').textContent='Subtotal: $'+sub.toFixed(2)+'. Tax: $'+tax.toFixed(2)+'. Total: $'+total.toFixed(2)+'. Calories: '+cal+'. '+verdict;
+}
+function resetAll(){
+  document.querySelectorAll('.qty').forEach(function(el){el.value=0;});
+  document.getElementById('tax').value=0;
+  document.getElementById('budget').value=15;
+  document.getElementById('out').textContent='Subtotal: $0.00. Tax: $0.00. Total: $0.00. Calories: 0.';
+}
+document.querySelectorAll('.qty').forEach(function(el){el.addEventListener('change',calc);});
+document.getElementById('tax').addEventListener('change',calc);
+document.getElementById('budget').addEventListener('change',calc);
+</script>
+</body>
+</html>
